@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>YouTube Ad Center Auto-Block</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="" width="28" height="28">
+    <div>
+      <h1>Ad Center Auto-Block</h1>
+      <p class="sub">for YouTube video ads · <span id="version"></span></p>
+    </div>
+  </header>
+
+  <section class="card main-toggle">
+    <div>
+      <div class="label">Auto-block ads</div>
+      <div id="status" class="status">…</div>
+    </div>
+    <label class="switch" title="Turn on/off">
+      <input type="checkbox" id="enabled">
+      <span class="slider"></span>
+    </label>
+  </section>
+
+  <section class="card manual">
+    <button id="blockNow" class="primary">Block current ad now</button>
+    <div id="tabStatus" class="tabstatus">Checking this tab…</div>
+    <div class="hint">Shortcut: <kbd>Option</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> (Windows: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>)</div>
+  </section>
+
+  <section class="card report">
+    <div class="report-head">
+      <span id="reportTitle" class="label-sm">Last attempt</span>
+      <button id="copy" class="link">Copy report</button>
+    </div>
+    <div id="reportResult" class="result muted">No attempts yet. Play a YouTube ad, or press the button during one.</div>
+    <ol id="reportSteps" class="steps"></ol>
+  </section>
+
+  <section class="card option">
+    <label class="check">
+      <input type="checkbox" id="showToasts">
+      <span>Show a message on the page after each attempt</span>
+    </label>
+    <label class="check">
+      <input type="checkbox" id="hidePanel">
+      <span>Hide the My Ad Center panel while it works</span>
+    </label>
+  </section>
+
+  <section class="card stats">
+    <div class="row"><span>Ads blocked</span><strong id="count">0</strong></div>
+    <div class="row"><span>Last blocked</span><span id="last" class="muted">—</span></div>
+    <div class="row"><span>Last ad detected</span><span id="lastSeen" class="muted">—</span></div>
+    <button id="reset" class="link">Reset counter</button>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
